@@ -1,0 +1,15 @@
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: lead-oracle
+    environment:
+      ORACLE_PASSWORD: LeadApp_123
+      APP_USER: LEADAPP
+      APP_USER_PASSWORD: LeadApp_123
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./sql:/container-entrypoint-initdb.d
+volumes:
+  oracle-data:
